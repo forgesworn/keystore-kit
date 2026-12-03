@@ -2,6 +2,8 @@
 
 > Every PWA that holds a private key on-device ends up hand-rolling its own key-at-rest protection — a PIN wrapper here, a WebAuthn prompt there, usually untested. keystore-kit is a curve-agnostic, zero-runtime-dependency TypeScript library that protects one opaque secret behind a **PIN**, a **WebAuthn-PRF** biometric, or a short-lived **grace** key, with pluggable storage and an irreversible **burn**. Extracted from the audited `signet-app` `auth.ts` (last reviewed 2026-03-16), with its platform couplings replaced by injected seams — the crypto is unchanged from the reviewed source.
 
+Needs: A browser (WebAuthn-PRF for biometrics) or Node.js 18+ with in-memory storage. No network, no account, no money, no Nostr, no Lightning; the secret it protects is opaque.
+
 ESM-only. Single entry point: `keystore-kit` (no subpath exports).
 
 ## ForgeSworn ecosystem

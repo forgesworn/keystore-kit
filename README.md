@@ -7,6 +7,8 @@
 
 > Browser key-at-rest: protect one opaque secret behind a **PIN**, a **WebAuthn-PRF** biometric, or a short-lived **grace** key — with pluggable storage and a **burn-it-all** wipe. Curve-agnostic, pure Web Crypto, **zero runtime dependencies**.
 
+**Needs:** A browser (WebAuthn-PRF for biometrics) or Node.js 18+ with in-memory storage. No network, no account, no money, no Nostr, no Lightning; the secret it protects is opaque.
+
 A small building block for any web/PWA app that holds a private key on-device. The secret it protects is an **opaque string** — a random hex key, an `nsec`, a Curve25519/Ed25519 secret — so the keystore is **curve-agnostic**: it never interprets what it guards.
 
 Extracted from the audited `signet-app` `auth.ts` (last reviewed 2026-03-16), with its three couplings — `localStorage`, the IndexedDB grace store, and the hardcoded RP-id / PRF salt / app name — replaced by injected seams. **The crypto is unchanged from the reviewed source.**
